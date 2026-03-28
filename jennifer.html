@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elegant Wedding & Debut</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Poppins', sans-serif; background:#fffaf7; }
+
+    header {
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      background:linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1519741497674-611481863552');
+      background-size:cover;
+      color:white;
+      text-align:center;
+    }
+
+    header h1 { font-size:3rem; font-family:'Playfair Display'; }
+
+    nav {
+      position:fixed;
+      width:100%;
+      top:0;
+      background:white;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      padding:10px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    section { padding:60px 20px; text-align:center; }
+
+    .card {
+      max-width:600px;
+      margin:auto;
+      background:white;
+      padding:25px;
+      border-radius:15px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    /* SCREEN INVITATION */
+    .invitation {
+      background:linear-gradient(135deg,#fff,#fdecec);
+      border:5px double #c9a46c;
+      border-radius:20px;
+      padding:40px;
+      position:relative;
+    }
+
+    .invitation h2 {
+      font-family:'Great Vibes';
+      font-size:2.5rem;
+      color:#b76e79;
+    }
+
+    button {
+      padding:10px 20px;
+      border:none;
+      border-radius:10px;
+      background:#b76e79;
+      color:white;
+      margin-top:10px;
+      cursor:pointer;
+    }
+
+    /* PRINT DESIGN (A5 CARD) */
+    @media print {
+      body * { visibility:hidden; }
+      #printArea, #printArea * { visibility:visible; }
+      #printArea {
+        position:absolute;
+        top:0;
+        left:0;
+        width:100%;
+      }
+    }
+
+    #printArea { display:none; }
+
+    .print-card {
+      width:148mm;
+      height:210mm;
+      margin:auto;
+      padding:20mm;
+      background:white;
+      border:6px double #c9a46c;
+      text-align:center;
+      position:relative;
+      font-family:'Playfair Display';
+    }
+
+    /* floral corners */
+    .corner {
+      position:absolute;
+      width:80px;
+      opacity:0.3;
+    }
+
+    .top-left { top:0; left:0; }
+    .top-right { top:0; right:0; transform:scaleX(-1); }
+    .bottom-left { bottom:0; left:0; transform:scaleY(-1); }
+    .bottom-right { bottom:0; right:0; transform:scale(-1); }
+
+    .print-card h1 {
+      font-family:'Great Vibes';
+      font-size:3rem;
+      color:#b76e79;
+      margin:20px 0;
+    }
+
+    .divider {
+      width:60%;
+      height:1px;
+      background:#c9a46c;
+      margin:15px auto;
+    }
+
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#wedding">Wedding</a>
+  <a href="#debut">Debut</a>
+</nav>
+
+<header>
+  <h1>Elijah & Partner</h1>
+  <p>Our Forever Begins</p>
+</header>
+
+<section id="wedding">
+  <h2>Wedding Invitation</h2>
+  <div class="card invitation">
+    <p>Together with our families</p>
+    <h2>Elijah & Partner</h2>
+    <p>Invite you to celebrate love</p>
+    <p><b>June 10, 2026</b></p>
+    <p>Manila, Philippines</p>
+  </div>
+  <button onclick="printInvite()">Print Elegant Invitation</button>
+</section>
+
+<!-- PRINT DESIGN -->
+<div id="printArea">
+  <div class="print-card">
+
+    <!-- floral decorations -->
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616494.png" class="corner top-left">
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616494.png" class="corner top-right">
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616494.png" class="corner bottom-left">
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616494.png" class="corner bottom-right">
+
+    <p>Together with our families</p>
+    <h1>Elijah & Partner</h1>
+
+    <div class="divider"></div>
+
+    <p>Request the honor of your presence</p>
+    <p>at their Wedding Celebration</p>
+
+    <div class="divider"></div>
+
+    <p><b>June 10, 2026</b></p>
+    <p>Manila, Philippines</p>
+
+    <div class="divider"></div>
+
+    <p>Reception to follow</p>
+
+  </div>
+</div>
+
+<section id="debut">
+  <h2>Debut Celebration</h2>
+  <div class="card">
+    <p>Celebrate a magical 18th birthday</p>
+    <h3>Debutante: Your Name</h3>
+    <p>July 20, 2026</p>
+    <p>Quezon City</p>
+  </div>
+</section>
+
+<script>
+function printInvite(){
+  document.getElementById('printArea').style.display='block';
+  window.print();
+  document.getElementById('printArea').style.display='none';
+}
+</script>
+
+</body>
+</html>
